@@ -215,12 +215,6 @@ export const batchBlockUsersMutation = async <T extends User>(options: {
           ])
         }
         lastBlockedIndex = meta.index
-        // if not pro user and blocked users >= 150, abort
-        const authInfo = await options.getAuthInfo()
-        if (!authInfo?.isPro && lastBlockedIndex >= MAX_BLOCK_COUNT) {
-          controller.abort()
-          return
-        }
         // the rate limit is 150 users per 30s
         if (realBlockedCount !== 0) {
           const blockSpeedRange = getSettings().blockSpeedRange
@@ -350,32 +344,14 @@ export const batchBlockUsersMutation = async <T extends User>(options: {
     })
 
     const allCount = options?.total ?? users().length
-    const authInfo = await options.getAuthInfo()
-    if (!authInfo?.isPro && lastBlockedIndex >= MAX_BLOCK_COUNT) {
-      toast.info(tP('modlists.detail.toast.maxBlockedUsers'), {
-        description: tP('modlists.detail.toast.maxBlockedUsersDesc', {
-          values: {
-            current: lastBlockedIndex,
-            total: allCount,
-          },
-        }),
-        action: {
-          label: tP('modlists.detail.toast.upgradeNow'),
-          onClick: () => {
-            window.open('https://mass-block-twitter.rxliuli.com/pricing')
-          },
+    toast.success(tP('modlists.detail.toast.blockSuccess'), {
+      description: tP('modlists.detail.toast.blockSuccess.description', {
+        values: {
+          current: lastBlockedIndex,
+          total: allCount,
         },
-      })
-    } else {
-      toast.success(tP('modlists.detail.toast.blockSuccess'), {
-        description: tP('modlists.detail.toast.blockSuccess.description', {
-          values: {
-            current: lastBlockedIndex,
-            total: allCount,
-          },
-        }),
-      })
-    }
+      }),
+    })
   } catch (err) {
     console.error('batchBlockUsersMutation error', err)
     toast.error(tP('modlists.detail.toast.blockFailed'))

@@ -19,29 +19,6 @@
 
   let open = $state(false)
   async function onOpenModal() {
-    const authInfo = await getAuthInfo()
-    if (!authInfo?.isPro) {
-      const created = (await (
-        await crossFetch(`${SERVER_URL}/api/modlists/created`, {
-          headers: {
-            Authorization: `Bearer ${authInfo?.token}`,
-          },
-        })
-      ).json()) as ModListGetCreatedResponse
-      if (created.length >= 3) {
-        toast.info($t('modlists.creator.toast.limit.title'), {
-          description: $t('modlists.creator.toast.limit.description'),
-          action: {
-            label: $t('modlists.creator.toast.limit.action'),
-            onClick: () => {
-              window.open('https://mass-block-twitter.rxliuli.com/pricing')
-            },
-          },
-        })
-        return
-      }
-    }
-
     open = true
   }
 

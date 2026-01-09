@@ -112,34 +112,6 @@
     mutationFn: async (action: ModListSubscribeRequest['action']) => {
       const modlistId = route.search?.get('id')!
       const authInfo = await getAuthInfo()
-      if (!authInfo?.isPro) {
-        let nSubscribed: number
-        if (authInfo) {
-          const subscribed = (await (
-            await crossFetch(`${SERVER_URL}/api/modlists/subscribed/metadata`, {
-              headers: {
-                Authorization: `Bearer ${authInfo?.token}`,
-              },
-            })
-          ).json()) as ModListSubscribeResponse
-          nSubscribed = subscribed.length
-        } else {
-          nSubscribed = Object.keys(
-            await localModlistSubscriptions.getAllSubscriptions(),
-          ).length
-        }
-        if (nSubscribed >= 3) {
-          toast.info($t('modlists.detail.toast.maxSubscribed'), {
-            description: $t('modlists.detail.toast.maxSubscribedDesc'),
-            action: {
-              label: $t('modlists.detail.toast.upgradeNow'),
-              onClick: () => {
-                window.open('https://mass-block-twitter.rxliuli.com/pricing')
-              },
-            },
-          })
-        }
-      }
       if (authInfo) {
         const resp = await crossFetch(
           `${SERVER_URL}/api/modlists/subscribe/${modlistId}`,

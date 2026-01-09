@@ -36,18 +36,6 @@
   })
   const authInfo = useAuthInfo()
   function onAddKeyword() {
-    if ($rules.length >= 400 && !authInfo.value?.isPro) {
-      toast.info($t('muted-words.toast.limit.title'), {
-        description: $t('muted-words.toast.limit.description'),
-        action: {
-          label: $t('muted-words.toast.limit.action'),
-          onClick: () => {
-            window.open('https://mass-block-twitter.rxliuli.com/pricing')
-          },
-        },
-      })
-      return
-    }
     editState.open = true
     editState.index = undefined
     editState.rule = newRule()
